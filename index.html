@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b1a">
+  <meta name="description" content="Andrew Nelson is a freelance web developer specializing in web development, Linux server administration, and technical documentation.">
+  <title>Andrew Nelson — Freelance Web Developer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf2e9;
+      --muted: #a4b2aa;
+      --surface: #172321;
+      --surface-raised: #1d2b28;
+      --line: rgba(224, 239, 226, .13);
+      --accent: #c6f36b;
+      --background: #101b1a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(84, 125, 99, .16), transparent 34rem),
+        var(--background);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 88px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      font-size: .95rem;
+      font-weight: 650;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .wordmark span { color: var(--accent); }
+
+    .header-link {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .header-link:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      align-items: end;
+      gap: 48px;
+      padding-block: clamp(88px, 13vw, 164px) 112px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8.5vw, 7.3rem);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 550px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+    }
+
+    .hero-aside {
+      padding: 18px 0 7px 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .aside-value {
+      margin: 0;
+      font-size: .94rem;
+      font-weight: 550;
+    }
+
+    .services {
+      padding-block: 34px 120px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+    }
+
+    .section-heading p {
+      max-width: 350px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 265px;
+      padding: 25px 24px 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 75%), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(198, 243, 107, .45);
+    }
+
+    .card-number {
+      color: var(--accent);
+      font-size: .75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .1em;
+    }
+
+    .service-card h3 {
+      margin: 38px 0 11px;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 42px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .contact .eyebrow { margin-bottom: 12px; }
+
+    .contact h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      color: #172016;
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+      white-space: nowrap;
+    }
+
+    .contact-link:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .contact-link span {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 28px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .site-footer p { margin: 0; }
+
+    .site-footer a {
+      text-decoration-color: rgba(164, 178, 170, .45);
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-block: 90px 78px;
+      }
+
+      .hero-aside {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 0;
+        border: 0;
+      }
+
+      .aside-label { margin: 0; }
+      .services { padding-bottom: 82px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .service-card h3 { margin-top: 26px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .contact { align-items: start; flex-direction: column; padding: 30px 24px; }
+    }
+
+    @media (max-width: 420px) {
+      .page-shell { width: min(100% - 32px, 1120px); }
+      .site-header { min-height: 72px; }
+      .header-link { font-size: .8rem; }
+      .site-footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Andrew Nelson, home">AN<span>.</span></a>
+      <a class="header-link" href="mailto:andrew.nelson.freelancer@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">Independent freelancer</p>
+          <h1 id="intro-title">Hi, I’m Andrew.<br>I make the web <em>work.</em></h1>
+          <p class="hero-copy">I’m a freelance developer helping people build better websites, run reliable servers, and make technical information clear.</p>
+        </div>
+        <aside class="hero-aside" aria-label="Location">
+          <p class="aside-label">Available for</p>
+          <p class="aside-value">Freelance projects &amp; collaboration</p>
+        </aside>
+      </section>
+
+      <section class="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <h2 id="services-title">What I do</h2>
+          <p>Practical, thoughtful support from the first build to the details that keep things running.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="card-number">01 / BUILD</span>
+            <h3>Web development</h3>
+            <p>Building, customizing, and auditing WordPress sites and responsive web applications.</p>
+          </article>
+          <article class="service-card">
+            <span class="card-number">02 / OPERATE</span>
+            <h3>Server administration</h3>
+            <p>Managing and optimizing Linux VPS environments with Ubuntu, Apache2, and Docker.</p>
+          </article>
+          <article class="service-card">
+            <span class="card-number">03 / EXPLAIN</span>
+            <h3>Technical documentation</h3>
+            <p>Creating clear guides, installation docs, and client-ready presentations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Have a project in mind?</p>
+          <h2 id="contact-title">Let’s make it happen.</h2>
+        </div>
+        <a class="contact-link" href="mailto:andrew.nelson.freelancer@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year">2026</span> Andrew Nelson</p>
+      <p>More on <a href="https://github.com/andrewfreelancer">GitHub</a></p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
