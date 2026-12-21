@@ -48,5 +48,51 @@
     closeNotice.focus();
   });
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function typeText(element) {
+    if (reducedMotion.matches) return;
+
+    const text = element.textContent;
+    const accessibleText = document.createElement("span");
+    accessibleText.className = "sr-only";
+    accessibleText.textContent = text;
+
+    const visualText = document.createElement("span");
+    visualText.setAttribute("aria-hidden", "true");
+    const characters = Array.from(text, (character) => {
+      const span = document.createElement("span");
+      span.className = "typewriter-char";
+      span.textContent = character;
+      visualText.append(span);
+      return span;
+    });
+    element.replaceChildren(accessibleText, visualText);
+
+    let index = 0;
+    function revealNext() {
+      if (reducedMotion.matches || index >= characters.length) {
+        element.textContent = text;
+        return;
+      }
+      characters[index].classList.add("is-visible");
+      index += 1;
+      setTimeout(revealNext, 18 + Math.random() * 32);
+    }
+    revealNext();
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          typeText(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll("[data-typewriter]").forEach((element) => observer.observe(element));
+  }
+
   document.querySelector(".year").textContent = new Date().getFullYear();
 })();
