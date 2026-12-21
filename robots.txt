@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andrewfreelancer.github.io/sitemap.xml
