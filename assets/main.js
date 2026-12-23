@@ -4,6 +4,25 @@
   const notice = document.querySelector(".privacy-notice");
   const closeNotice = document.querySelector(".privacy-close");
   const openNotice = document.querySelector(".privacy-open");
+  const navGroups = document.querySelectorAll(".navigation .nav-group");
+
+  function closeOtherMenus(target) {
+    navGroups.forEach((group) => {
+      if (!group.contains(target)) group.open = false;
+    });
+  }
+
+  document.addEventListener("click", (event) => closeOtherMenus(event.target));
+  document.addEventListener("focusin", (event) => closeOtherMenus(event.target));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    navGroups.forEach((group) => {
+      if (group.open && group.contains(event.target)) {
+        group.open = false;
+        group.querySelector("summary").focus();
+      }
+    });
+  });
 
   function readPreference(key) {
     try {
@@ -23,13 +42,34 @@
   }
 
   const savedTheme = readPreference("andrew-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
+  let automaticTheme = savedTheme !== "light" && savedTheme !== "dark";
+  let themeTimer;
+
+  function updateAutomaticTheme() {
+    const now = new Date();
+    const hour = now.getHours();
+    root.dataset.theme = hour >= 7 && hour < 19 ? "light" : "dark";
+
+    const nextChange = new Date(now);
+    nextChange.setHours(hour < 7 ? 7 : hour < 19 ? 19 : 31, 0, 0, 0);
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(updateAutomaticTheme, nextChange - now);
+  }
+
+  if (automaticTheme) {
+    updateAutomaticTheme();
+  } else {
     root.dataset.theme = savedTheme;
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (automaticTheme && !document.hidden) updateAutomaticTheme();
+  });
+
   themeButton.addEventListener("click", () => {
-    const currentTheme = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    automaticTheme = false;
+    clearTimeout(themeTimer);
     root.dataset.theme = nextTheme;
     savePreference("andrew-theme", nextTheme);
   });
